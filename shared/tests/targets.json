@@ -10,7 +10,7 @@
       "sources": [
         "Airbnb"
       ],
-      "howToShare": "Unverified: open a listing with dates and guests set, tap the share icon at the top, then Lint or Copy link.",
+      "howToShare": "Unverified: open a listing with dates and guests set, tap the share icon at the top, then Lint or Copy link. The app may give an abnb.me/... short link: if so, also paste the browser's final URL.",
       "check": "Dates, guests and photo_id survive and the cleaned link opens the same listing with the same dates. Note whether unique_share_id, viralityEntryPoint, slcid or s appear."
     },
     {
@@ -71,8 +71,8 @@
       "sources": [
         "Google Flights"
       ],
-      "howToShare": "No app: search on google.com/travel/flights in a mobile browser and use its Share button (Unverified: it may be in a menu).",
-      "check": "tfs survives and the cleaned link opens the same search (route, dates, passengers)."
+      "howToShare": "Unverified: no app; search on google.com/travel/flights in a mobile browser and tap Share. It likely gives google.com/travel/flights/s/<code>, with no tfs.",
+      "check": "For a /s/ link, also paste the address-bar URL after it opens. Wherever tfs (the whole search) appears it survives, and the cleaned link opens the same search (route, dates, passengers)."
     },
     {
       "name": "Humanitix (AU)",
@@ -163,7 +163,7 @@
       "priority": "later",
       "breakRisk": true,
       "sources": [],
-      "howToShare": "Unverified: needs a live ride; look for Share ride details or Share trip. Bolt may not run in your city: skip if so.",
+      "howToShare": "Unverified: needs a live ride; look for Share ride details or Share trip. Bolt may not operate in Australia (it runs in NZ): skip if you can't ride with it.",
       "check": "No case yet, so capture every param. The token that identifies the ride must survive and the cleaned link must still open the live trip for someone else."
     },
     {
@@ -183,8 +183,8 @@
       "sources": [
         "Google Calendar"
       ],
-      "howToShare": "Unverified: the app may not offer a link to an event; an invite email's event link (share it from Gmail) also counts.",
-      "check": "eid survives and the event opens. Note any other params that come with it (tok, ctz, es) and whether it still opens without them."
+      "howToShare": "Open the event, then Share (Android) or Invite via link (web). It gives calendar.app.google/<code>. Only works with a personal account, for a future event on your primary calendar that you organise; links expire after 90 days. An invite email's event link also counts.",
+      "check": "calendar.app.google: open it in a browser, paste the final URL, and check the event opens for someone else. Invite-email link: eid survives and the event opens; note any tok, ctz or es params."
     },
     {
       "name": "Google Maps short links",
@@ -312,7 +312,7 @@
         "Bloomberg"
       ],
       "howToShare": "Unverified: needs a subscription. Article, then the gift option in the share menu.",
-      "check": "sref survives and the cleaned gift link opens the full article in a private browser window."
+      "check": "Gift links carry accessToken= (sometimes with leadSource=), not sref: accessToken survives and the cleaned link opens the full article signed out, in a private browser window."
     },
     {
       "name": "Flipboard",
@@ -667,7 +667,7 @@
       "sources": [
         "Shopify stores"
       ],
-      "howToShare": "Any store running on Shopify (anything in the Shop app, or 'Powered by Shopify' in a store's footer): share a product page with an option such as size picked.",
+      "howToShare": "From the store's website in a browser ('Powered by Shopify' in the footer), share a product page with an option such as size picked. The Shop app may give shop.app/... links rather than the store's domain; paste one too if you like, but variant on the store's own domain is the point.",
       "check": "variant survives and the cleaned link opens the same option. Note any pr_*, _pos, _sid or _ss params."
     },
     {
@@ -750,7 +750,7 @@
       "sources": [
         "Discord"
       ],
-      "howToShare": "Server name, then Invite people, then Copy link (or share).",
+      "howToShare": "Server name, then Invite people (or similar), then Copy link or share.",
       "check": "The invite code is unchanged and the invite opens. Note any extra params, such as ?event=."
     },
     {
@@ -897,8 +897,8 @@
       "sources": [
         "Apple Podcasts"
       ],
-      "howToShare": "Episode, then the ... menu, then Share Episode.",
-      "check": "i= survives and the cleaned link opens the episode, not just the show. Note any other params (uo, at, ct, t)."
+      "howToShare": "The app is iOS-only (on Android, share from podcasts.apple.com in a browser). Episode, then the ... menu, then Share Episode. Sharing from a timestamp adds r=.",
+      "check": "i= (and r=, the start time, on a timestamp share) survive and the cleaned link opens the episode, not just the show. Note any other params (uo, at, ct)."
     },
     {
       "name": "Deezer",
@@ -992,8 +992,9 @@
       "sources": [
         "Canva"
       ],
-      "howToShare": "Design, then Share, then Copy link (a view-only link).",
-      "check": "The cleaned link (utm_* and utlId gone) still opens the design for someone not signed in or not invited. utlId is stripped as a per-share ID; if the link fails without it, say so."
+      "howToShare": "Share, then Copy link gives a canva.link/... short link that follows the design's access setting (default: only you), so it isn't a view-only link. The /view?utm_source=uniquelinks&utlId= shape in the case comes from Share, then Public view link, which needs a paid or trial plan.",
+      "check": "canva.link: open it in a browser, paste the final URL, and check it opens for someone with access. Public view link: utm_* and utlId are stripped, so check the cleaned link still opens signed out.",
+      "question": "With a paid or trial account, make public view links A and B on one design. (a) Are their path tokens the same or different? (b) In a signed-out private window, open A as copied, A without utlId, and A with B's utlId. (c) Delete A, then open A as copied and A without utlId. One line each under Extra results."
     },
     {
       "name": "Dropbox",
@@ -1004,7 +1005,7 @@
         "Dropbox"
       ],
       "howToShare": "File, then Share, then Copy link.",
-      "check": "rlkey and dl survive and the cleaned link opens the file when signed out."
+      "check": "rlkey and dl survive and the cleaned link opens the file when signed out. Links also carry st=, which changes on every copy: note it, and whether the link opens without it."
     },
     {
       "name": "Figma",
@@ -1047,8 +1048,8 @@
       "sources": [
         "Microsoft Teams"
       ],
-      "howToShare": "Unverified: a meeting's details, then copy or share the join link.",
-      "check": "The link is unchanged and still joins the meeting."
+      "howToShare": "Unverified: needs a scheduled meeting and a second device or person to test joining. Open the meeting's details, then copy or share the join link.",
+      "check": "New join links look like teams.microsoft.com/meet/<id>?p=<passcode>: p survives and the cleaned link still joins without asking for the passcode."
     },
     {
       "name": "Notion",
@@ -1076,7 +1077,7 @@
       "sources": [
         "Zoom"
       ],
-      "howToShare": "Unverified: in a meeting, Participants, then Invite, then Copy invite link.",
+      "howToShare": "Unverified: needs a live or scheduled meeting and a second device or person to test joining. In a meeting, Participants, then Invite, then Copy invite link.",
       "check": "pwd survives and joining with the cleaned link doesn't ask for a passcode. If the share is a whole invitation with several links, paste it all."
     }
   ]
