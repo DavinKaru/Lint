@@ -43,3 +43,56 @@ link work) that have cases but none verified from a real share yet: those are th
 a phone first. `--missing` lists them, and the targets with no cases yet.
 
 When adding a source, add its case `source` name to the matching target's `sources` in `targets.json`.
+
+## Phone sessions
+
+```
+python3 shared/tests/coverage.py --checklist
+```
+
+prints a checklist for a session of sharing real links from real apps, in this order:
+
+1. Installing the iOS app on a real device (it has never run on one), and the iOS message test (#4).
+2. The short-link device tests (#5 to #10): Lint shows its loading screen and lands on the right page.
+3. ⚠ targets with no real share yet, first batch first, with their open questions called out.
+4. Targets with no cases at all.
+5. Every other target not yet verified, as one compact list by category.
+
+Sections 3 to 5 come from `targets.json` and `link-cases.json`, so a target drops off once one of
+its cases has a `verified` date. The device tests are a hand-kept list at the top of `coverage.py`:
+remove one when its issue closes.
+
+A target can carry optional notes for the checklist in `targets.json`:
+
+- **`howToShare`**: how to get a share link out of the app, only where it isn't obvious. It starts
+  with `Unverified:` when it wasn't checked against the app's current UI.
+- **`check`**: what to look at in the shared text and in Lint's result.
+- **`question`**: an open question the share should answer.
+
+Remove a note once a real share has answered it.
+
+### Pasting results back
+
+For each share, paste one block like this to the managing thread:
+
+````
+Target: <name from the checklist, or the issue number>
+Platform: iOS | Android
+Shared text, exactly as the app shared it:
+```
+<paste>
+```
+Lint's result:
+```
+<paste>
+```
+Opened the right page? yes | no. Anything odd: <loading screen, missing text, wrong page...>
+````
+
+To get Lint's result, pick Copy (or Notes) in the share sheet Lint reopens. If an app only copies a
+link, paste it into Notes and share it to Lint from there, and say so.
+
+**The raw paste goes only to the managing thread in chat, never into the repo.** It can carry
+names, plates, addresses and per-share tokens. Those are replaced with placeholders that keep the
+shape (see [Adding a case](#adding-a-case)) before any case is committed, because the repo is
+public.

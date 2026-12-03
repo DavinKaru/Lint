@@ -1,5 +1,5 @@
 {
-  "_about": "The 1.0 target list: the share sources Lint is measured against. 'sources' names the link-case sources (in link-cases.json) that count towards each target. breakRisk marks sources where some params make the link work, so every rule needs a real share checked first. Mirrors the cards on the Link support board.",
+  "_about": "The 1.0 target list: the share sources Lint is measured against. 'sources' names the link-case sources (in link-cases.json) that count towards each target. breakRisk marks sources where some params make the link work, so every rule needs a real share checked first. Mirrors the cards on the Link support board. Optional notes for the phone session (printed by coverage.py --checklist): 'howToShare' says how to get a share link out of the app, only where it isn't obvious, and starts with 'Unverified:' when it wasn't checked against the app's current UI; 'check' says what to look at in the shared text and Lint's result; 'question' is an open question the share should answer. Remove a note once a real share has answered it.",
   "version": 1,
   "targets": [
     {
@@ -9,7 +9,9 @@
       "breakRisk": true,
       "sources": [
         "Airbnb"
-      ]
+      ],
+      "howToShare": "Unverified: open a listing with dates and guests set, tap the share icon at the top, then Lint or Copy link.",
+      "check": "Dates, guests and photo_id survive and the cleaned link opens the same listing with the same dates. Note whether unique_share_id, viralityEntryPoint, slcid or s appear."
     },
     {
       "name": "Booking.com",
@@ -18,7 +20,10 @@
       "breakRisk": true,
       "sources": [
         "Booking.com"
-      ]
+      ],
+      "howToShare": "Unverified: in Booking's own app, open a property with dates set, tap the share icon, then Lint or Copy link.",
+      "check": "Dates, guests, ages and rooms survive and the cleaned link opens the same property and dates.",
+      "question": "Do aid and label appear on an ordinary share from Booking's own app (not a partner site)? If they do, they're likely Booking's defaults rather than a partner's; note their values' shape."
     },
     {
       "name": "Eventbrite",
@@ -36,7 +41,9 @@
       "breakRisk": true,
       "sources": [
         "Expedia"
-      ]
+      ],
+      "howToShare": "Unverified: open a hotel with dates set and tap the share icon.",
+      "check": "Dates, rooms (rm1) and regionId survive and the cleaned link opens the same hotel and dates. Note whether rfrr or other referrer params appear."
     },
     {
       "name": "Fever",
@@ -63,7 +70,9 @@
       "breakRisk": true,
       "sources": [
         "Google Flights"
-      ]
+      ],
+      "howToShare": "No app: search on google.com/travel/flights in a mobile browser and use its Share button (Unverified: it may be in a menu).",
+      "check": "tfs survives and the cleaned link opens the same search (route, dates, passengers)."
     },
     {
       "name": "Humanitix (AU)",
@@ -97,7 +106,9 @@
       "category": "Events & travel",
       "priority": "later",
       "breakRisk": true,
-      "sources": []
+      "sources": [],
+      "howToShare": "Unverified: the app may have no share button. Try a flight deal or search result in the app; a qantas.com deal or flight page shared from a mobile browser also counts.",
+      "check": "No case yet, so capture the whole link and note which params pick the flight or deal (ports, dates, fare). That becomes the first case."
     },
     {
       "name": "Skyscanner",
@@ -106,7 +117,9 @@
       "breakRisk": true,
       "sources": [
         "Skyscanner"
-      ]
+      ],
+      "howToShare": "Unverified: run a flight search in the app and tap share on the results or on one flight.",
+      "check": "Route, dates and passengers survive and the cleaned link opens the same search. Note any ref or share params."
     },
     {
       "name": "Ticketek (AU)",
@@ -149,7 +162,9 @@
       "category": "Maps & ride-share",
       "priority": "later",
       "breakRisk": true,
-      "sources": []
+      "sources": [],
+      "howToShare": "Unverified: needs a live ride; look for Share ride details or Share trip. Bolt may not run in your city: skip if so.",
+      "check": "No case yet, so capture every param. The token that identifies the ride must survive and the cleaned link must still open the live trip for someone else."
     },
     {
       "name": "DiDi trip share",
@@ -167,7 +182,9 @@
       "breakRisk": true,
       "sources": [
         "Google Calendar"
-      ]
+      ],
+      "howToShare": "Unverified: the app may not offer a link to an event; an invite email's event link (share it from Gmail) also counts.",
+      "check": "eid survives and the event opens. Note any other params that come with it (tok, ctz, es) and whether it still opens without them."
     },
     {
       "name": "Google Maps short links",
@@ -185,7 +202,10 @@
       "breakRisk": true,
       "sources": [
         "Lyft trip share"
-      ]
+      ],
+      "howToShare": "Unverified: needs a live ride. Look for Share ride or Share ETA on the ride screen.",
+      "check": "The cleaned link still opens the live trip for someone else.",
+      "question": "Trip share: what does a current Lyft trip share look like (the lyft.com/sr/ format is from 2017)? Capture every param that makes it work, such as a token or signature."
     },
     {
       "name": "Ola trip share",
@@ -194,7 +214,10 @@
       "breakRisk": true,
       "sources": [
         "Ola trip share"
-      ]
+      ],
+      "howToShare": "Unverified: needs a live ride; look for Share ride details. Ola may not run where you are (it reportedly left Australia, NZ and the UK in 2024): skip if so.",
+      "check": "The cleaned link still opens the live trip for someone else.",
+      "question": "Capture every param on a current Ola trip share, and which ones make it work (the case has only olacabs.com/track/<id>)."
     },
     {
       "name": "Uber trip share",
@@ -203,7 +226,10 @@
       "breakRisk": true,
       "sources": [
         "Uber trip share"
-      ]
+      ],
+      "howToShare": "Unverified: needs a live ride. Look for Share trip status on the trip panel.",
+      "check": "The cleaned link still opens the live trip for someone else.",
+      "question": "Trip share: is it still trip.uber.com/<token>? Capture every param on a current share and whether the trip opens after Lint cleans it."
     },
     {
       "name": "Waze",
@@ -284,7 +310,9 @@
       "breakRisk": true,
       "sources": [
         "Bloomberg"
-      ]
+      ],
+      "howToShare": "Unverified: needs a subscription. Article, then the gift option in the share menu.",
+      "check": "sref survives and the cleaned gift link opens the full article in a private browser window."
     },
     {
       "name": "Flipboard",
@@ -320,7 +348,9 @@
       "breakRisk": true,
       "sources": [
         "Medium"
-      ]
+      ],
+      "howToShare": "Unverified: needs a member account. Story, then share, then Share friend link.",
+      "check": "sk survives and the cleaned friend link opens past the paywall in a private browser window."
     },
     {
       "name": "news.com.au (AU)",
@@ -338,7 +368,9 @@
       "breakRisk": true,
       "sources": [
         "NYTimes"
-      ]
+      ],
+      "howToShare": "Unverified: needs a subscription. Article, then share (gift icon), then Gift article.",
+      "check": "unlocked_article_code survives, smid is dropped, and the cleaned link opens the full article in a private browser window."
     },
     {
       "name": "SBS (AU)",
@@ -356,7 +388,10 @@
       "breakRisk": true,
       "sources": [
         "SMH / The Age (AU)"
-      ]
+      ],
+      "howToShare": "Unverified: needs a subscription. Article, then share, then the gift option.",
+      "check": "The cleaned gift link opens the full article in a private browser window.",
+      "question": "Capture a gift link: which param carries the gift, and is anything else (such as ref=) needed for it to work?"
     },
     {
       "name": "Substack",
@@ -448,7 +483,10 @@
       "breakRisk": false,
       "sources": [
         "AliExpress"
-      ]
+      ],
+      "howToShare": "Item, then the share icon, then Copy link. Expect an a.aliexpress.com/_... short link, which Lint resolves (loading screen first).",
+      "check": "The cleaned link opens the same item and price.",
+      "question": "Is sk on an app share the sharer's own code (tied to their account)? If you can, compare sk from two accounts or devices."
     },
     {
       "name": "Amazon (full links)",
@@ -628,7 +666,9 @@
       "breakRisk": true,
       "sources": [
         "Shopify stores"
-      ]
+      ],
+      "howToShare": "Any store running on Shopify (anything in the Shop app, or 'Powered by Shopify' in a store's footer): share a product page with an option such as size picked.",
+      "check": "variant survives and the cleaned link opens the same option. Note any pr_*, _pos, _sid or _ss params."
     },
     {
       "name": "Target",
@@ -709,7 +749,9 @@
       "breakRisk": true,
       "sources": [
         "Discord"
-      ]
+      ],
+      "howToShare": "Server name, then Invite people, then Copy link (or share).",
+      "check": "The invite code is unchanged and the invite opens. Note any extra params, such as ?event=."
     },
     {
       "name": "Facebook (remaining)",
@@ -854,7 +896,9 @@
       "breakRisk": true,
       "sources": [
         "Apple Podcasts"
-      ]
+      ],
+      "howToShare": "Episode, then the ... menu, then Share Episode.",
+      "check": "i= survives and the cleaned link opens the episode, not just the show. Note any other params (uo, at, ct, t)."
     },
     {
       "name": "Deezer",
@@ -926,7 +970,9 @@
       "breakRisk": true,
       "sources": [
         "Vimeo"
-      ]
+      ],
+      "howToShare": "Unverified: video, then Share, then copy the link. An unlisted or private video tests the risky part.",
+      "check": "The private hash (in the path or h=) survives and the video plays when signed out."
     },
     {
       "name": "YouTube",
@@ -945,7 +991,9 @@
       "breakRisk": true,
       "sources": [
         "Canva"
-      ]
+      ],
+      "howToShare": "Design, then Share, then Copy link (a view-only link).",
+      "check": "The cleaned link (utm_* and utlId gone) still opens the design for someone not signed in or not invited. utlId is stripped as a per-share ID; if the link fails without it, say so."
     },
     {
       "name": "Dropbox",
@@ -954,7 +1002,9 @@
       "breakRisk": true,
       "sources": [
         "Dropbox"
-      ]
+      ],
+      "howToShare": "File, then Share, then Copy link.",
+      "check": "rlkey and dl survive and the cleaned link opens the file when signed out."
     },
     {
       "name": "Figma",
@@ -963,7 +1013,9 @@
       "breakRisk": true,
       "sources": [
         "Figma"
-      ]
+      ],
+      "howToShare": "File (or a selected frame), then Share, then Copy link.",
+      "check": "node-id survives, t= is dropped, and the cleaned link opens the same frame."
     },
     {
       "name": "GitHub",
@@ -972,7 +1024,9 @@
       "breakRisk": true,
       "sources": [
         "GitHub"
-      ]
+      ],
+      "howToShare": "App: the share button on a repo, issue or pull request. A link from a notification email counts too.",
+      "check": "The link passes through and opens the same page. Note any params that come with it."
     },
     {
       "name": "Google Docs / Drive",
@@ -981,7 +1035,9 @@
       "breakRisk": true,
       "sources": [
         "Google Docs / Drive"
-      ]
+      ],
+      "howToShare": "Docs or Drive app: the file's ... menu, then Share or Copy link. An older Drive file may carry resourcekey.",
+      "check": "resourcekey survives (Drive), usp is dropped, and the cleaned link opens the file for someone with access."
     },
     {
       "name": "Microsoft Teams",
@@ -990,7 +1046,9 @@
       "breakRisk": true,
       "sources": [
         "Microsoft Teams"
-      ]
+      ],
+      "howToShare": "Unverified: a meeting's details, then copy or share the join link.",
+      "check": "The link is unchanged and still joins the meeting."
     },
     {
       "name": "Notion",
@@ -1017,7 +1075,9 @@
       "breakRisk": true,
       "sources": [
         "Zoom"
-      ]
+      ],
+      "howToShare": "Unverified: in a meeting, Participants, then Invite, then Copy invite link.",
+      "check": "pwd survives and joining with the cleaned link doesn't ask for a passcode. If the share is a whole invitation with several links, paste it all."
     }
   ]
 }
